@@ -4,7 +4,7 @@ Our own changes to old games, as BPS patches. A patch holds only what we changed
 
 ## World 1: Bubbles and Rainbows
 
-For the third game in the Super Mario All-Stars collection on the SNES, US version. Version 2.
+For the third game in the Super Mario All-Stars collection on the SNES, US version. Version 3.
 
 Ten blocks in World 1 used to hold a mushroom or a leaf. They now hold the bubble or the rainbow:
 
@@ -12,6 +12,8 @@ Ten blocks in World 1 used to hold a mushroom or a leaf. They now hold the bubbl
 - Big Mario gets the rainbow. You throw it and walk up on it.
 
 Five more blocks keep their flower for big Mario and give small Mario the bubble. If you get hit you lose the skill but stay big. Coins, enemies and level layouts are as in the original.
+
+**Version 3** fixes wrong notes in the two new songs. If you have version 2, patch your original ROM again with version 3.
 
 Pick the file that fits your cartridge:
 
@@ -22,7 +24,7 @@ Pick the file that fits your cartridge:
 
 ## How to use a patch
 
-1. Open [Patchworks](https://github.com/rommm-com/patchworks) or any other BPS patcher.
+1. Open [Patchworks](https://github.com/rommm-com/patchworks) or any other patcher that takes BPS files, for example Flips or RomPatcher.js.
 2. Pick the patch and your ROM.
 3. Play the new file in an emulator or from a flash cartridge.
 
