@@ -1,6 +1,6 @@
 # Patches by rommm.com
 
-Our own changes to old games, as BPS patches. A patch holds only what we changed. You need your own copy of the game.
+Our own changes to old games, as BPS patches. The NES patch also comes as IPS. A patch holds only what we changed. You need your own copy of the game.
 
 ## World 1: Bubbles and Rainbows
 
@@ -21,6 +21,22 @@ Pick the file that fits your cartridge:
 |---|---|---|
 | Super Mario All-Stars (USA) | [World 1 - Bubbles and Rainbows - All-Stars (USA).bps](world-1-bubbles-and-rainbows/World%201%20-%20Bubbles%20and%20Rainbows%20-%20All-Stars%20%28USA%29.bps) | `925637C7` |
 | Super Mario All-Stars + Super Mario World (USA) | [World 1 - Bubbles and Rainbows - All-Stars + World (USA).bps](world-1-bubbles-and-rainbows/World%201%20-%20Bubbles%20and%20Rainbows%20-%20All-Stars%20%2B%20World%20%28USA%29.bps) | `F84305B1` |
+
+## NES: Bubbles and Rainbows
+
+For Super Mario Bros. 3 on the NES, US version, Rev 1. All eight worlds. Version 1, a test version.
+
+Blocks that held a mushroom or a leaf give small Mario the bubble and big Mario the rainbow. **B** throws, **A** jumps off. A hit takes the skill first.
+
+- Up to six bubbles and two arcs at a time.
+- If you throw all the time, crowded rooms slow down.
+- Nobody has played the whole game through yet, and it hasn't been tried on a real NES.
+
+| Your game | Patch | CRC32 of the ROM |
+|---|---|---|
+| Super Mario Bros. 3 (USA, Rev 1) | [BPS](nes-bubbles-and-rainbows/Bubbles%20and%20Rainbows%20-%20Super%20Mario%20Bros.%203%20%28USA%2C%20Rev%201%29.bps) or [IPS](nes-bubbles-and-rainbows/Bubbles%20and%20Rainbows%20-%20Super%20Mario%20Bros.%203%20%28USA%2C%20Rev%201%29.ips) | `0B742B33` |
+
+Take the BPS file if you can. It checks that you have the right game, an IPS file can't. Every changed address is listed in the [technical notes](nes-bubbles-and-rainbows/technical-notes.md).
 
 ## How to use a patch
 
