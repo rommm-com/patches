@@ -6,7 +6,7 @@ Our own changes to old games, as BPS patches. The NES patch also comes as IPS. A
 |---|---|---|---|---|
 | [Bubbles, Rainbows and Sneakers](bubbles-rainbows-and-sneakers/README.md) | SNES | **1.1** | the whole game | [Changelog](bubbles-rainbows-and-sneakers/CHANGELOG.md) |
 | [World 1: Bubbles and Rainbows](world-1-bubbles-and-rainbows/README.md) | SNES | **3.2** | World 1, the easier test version | [Changelog](world-1-bubbles-and-rainbows/CHANGELOG.md) |
-| [Bubbles and Rainbows](#nes-bubbles-and-rainbows) | NES | **1.0** | the whole game, test version | [Changelog](nes-bubbles-and-rainbows/CHANGELOG.md) |
+| [Bubbles, Rainbows and Sneakers](nes-bubbles-and-rainbows/README.md) | NES | **1.1** | the whole game | [Changelog](nes-bubbles-and-rainbows/CHANGELOG.md) |
 
 ## Bubbles, Rainbows and Sneakers
 
@@ -45,23 +45,27 @@ Pick the file that fits your cartridge:
 | Super Mario All-Stars (USA) | [World 1 - Bubbles and Rainbows 3.2 - All-Stars (USA).bps](world-1-bubbles-and-rainbows/World%201%20-%20Bubbles%20and%20Rainbows%203.2%20-%20All-Stars%20%28USA%29.bps) | `925637C7` |
 | Super Mario All-Stars + Super Mario World (USA) | [World 1 - Bubbles and Rainbows 3.2 - All-Stars + World (USA).bps](world-1-bubbles-and-rainbows/World%201%20-%20Bubbles%20and%20Rainbows%203.2%20-%20All-Stars%20%2B%20World%20%28USA%29.bps) | `F84305B1` |
 
-## NES: Bubbles and Rainbows
+## NES: Bubbles, Rainbows and Sneakers
 
-For Super Mario Bros. 3 on the NES, US version, Rev 1. All eight worlds. Version 1.0, a test version.
+![Cover with bubbles, a rainbow and a colourful shoe](nes-bubbles-and-rainbows/cover.png)
 
-Blocks that held a mushroom or a leaf give small Mario the bubble and big Mario the rainbow. **B** throws, **A** jumps off. A hit takes the skill first.
+For Super Mario Bros. 3 on the NES, US version, Rev 1. All eight worlds. Version 1.1.
 
-- Up to six bubbles and two arcs at a time.
+The blocks that held a leaf or a fire flower are now Lucky Blocks here, too. You get the bubble, the rainbow or the sneakers. **B** throws, and with **A** held you bounce off.
+
+**Version 1.1** brings the Lucky Block and the sneakers. A rainbow now trickles away grain by grain, where version 1.0 lost whole blocks. If you have version 1.0, patch your original ROM again.
+
+- Up to six bubbles and two rainbows at a time. Many of them close together flicker.
 - If you throw all the time, crowded rooms slow down.
 - Nobody has played the whole game through yet, and it hasn't been tried on a real NES.
 
 | Your game | Patch | CRC32 of the ROM |
 |---|---|---|
-| Super Mario Bros. 3 (USA, Rev 1) | [BPS](nes-bubbles-and-rainbows/Bubbles%20and%20Rainbows%20-%20Super%20Mario%20Bros.%203%20%28USA%2C%20Rev%201%29.bps) or [IPS](nes-bubbles-and-rainbows/Bubbles%20and%20Rainbows%20-%20Super%20Mario%20Bros.%203%20%28USA%2C%20Rev%201%29.ips) | `0B742B33` |
+| Super Mario Bros. 3 (USA, Rev 1) | [BPS](nes-bubbles-and-rainbows/Bubbles%2C%20Rainbows%20and%20Sneakers%201.1%20-%20NES%20%28USA%2C%20Rev%201%29.bps) or [IPS](nes-bubbles-and-rainbows/Bubbles%2C%20Rainbows%20and%20Sneakers%201.1%20-%20NES%20%28USA%2C%20Rev%201%29.ips) | `0B742B33` |
 
-Take the BPS file if you can. It checks that you have the right game, an IPS file can't. Every changed address is listed in the [technical notes](nes-bubbles-and-rainbows/technical-notes.md).
+Take the BPS file if you can. It checks that you have the right game, an IPS file can't. Controls and what was tested are in [its own README](nes-bubbles-and-rainbows/README.md), every changed address is in the [notes](nes-bubbles-and-rainbows/Bubbles%2C%20Rainbows%20and%20Sneakers%201.1%20-%20NES%20%28USA%2C%20Rev%201%29%20-%20ASM%20notes.txt).
 
-Earlier versions of the two SNES patches are in their `older-versions` folders.
+Earlier versions of all patches are in their `older-versions` folders.
 
 ## How to use a patch
 

@@ -1,0 +1,48 @@
+ASM notes: Bubbles, Rainbows and Sneakers 1.1 - NES (USA, Rev 1)
+
+What this patch changes in the game, for people who read it or combine it with work of their own.
+The game is described, never quoted: addresses, sizes, purposes, and values only where they are new.
+
+Made for      Super Mario Bros. 3 (USA, Rev 1), 393,232 bytes, CRC32 0B742B33
+Result        524,304 bytes, CRC32 583EDB4C
+Addresses     place in the cartridge, then the offset in the file
+Written by    Rommm’s Game Editor
+In short      14 hijacks, 100 bytes of the game changed, 143,242 bytes added
+Complete      every changed byte is part of a line below
+
+HIJACKS: code of the game that now leads into new code
+  bank 00 +$09C2  0x0009D2       3  JSR $9FE1     every object, before it acts
+  bank 00 +$19E9  0x0019F9       3  JMP $D9EC     a hit that would cost the suit
+  bank 06 +$1FFD  0x00E00D       3  JMP $BA65     end of the bank: way into its part (lucky)
+  bank 08 +$124C  0x01125C       3  JSR $8E81     the camera asks whether it may leave the ground
+  bank 0A +$1FFD  0x01600D       3  JMP $BDC1     end of the bank: way into its part (second)
+  bank 0B +$1FFD  0x01800D       3  JMP $BC78     end of the bank: way into its part (enemies)
+  bank 0C +$1FFD  0x01A00D       3  JMP $BDC1     end of the bank: way into its part (away)
+  bank 10 +$1FFD  0x02200D       3  JMP $B9ED     end of the bank: way into its part (runner)
+  bank 12 +$1FFD  0x02600D       3  JMP $B9A8     end of the bank: way into its part (arcs)
+  bank 19 +$1FFD  0x03400D       3  JMP $B520     end of the bank: way into its part (bubbles)
+  bank 1A +$1FFD  0x03600D       3  JMP $B521     end of the bank: way into its part (pictures)
+  bank 1B +$1FFD  0x03800D       3  JMP $B9CA     end of the bank: way into its part (items)
+  bank 1E +$0E7E  0x03CE8E       3  JMP $8E93     pause: goes past the routine that lies in its idle bytes
+  bank 1E +$0F1E  0x03CF2E       3  JSR $9FB7     every frame, behind the last picture
+
+VALUES: numbers of the game that are new
+  head +$05  0x000005       1  $20           banks of pictures in the cartridge
+
+TABLES AND CODE: rewritten where they lie
+  bank 00 +$19EC  0x0019FC      35  a hit: the skill goes first, the size stays
+  bank 08 +$17EC  0x0117FC      25  blocks that hold a flower or a leaf: ask what comes out
+  bank 1E +$0E81  0x03CE91       7  the camera follows the player up as it does in flight
+
+FREESPACE: new code and data where the game has nothing
+  bank 06 +$1A65  0x00DA75   1,230  the changing pictures above a Lucky Block, and the sneaker extra
+  bank 0A +$1DC1  0x015DD1     434  drawing of the changing pictures, the sneaker and what runs into a pit
+  bank 0B +$1C78  0x017C88     741  enemies that become two, their speed and colours
+  bank 0C +$1DC1  0x019DD1     487  caught enemies outside of the picture
+  bank 10 +$19ED  0x0219FD   1,438  the rainbow extra that walks on small arcs and runs down into a pit
+  bank 12 +$19A8  0x0259B8   1,579  the arcs the player throws and walks on
+  bank 19 +$1520  0x033530   2,763  throwing, bubbles and what they do for the player
+  bank 1A +$1521  0x035531   2,563  drawing of bubbles, arcs and extras
+  bank 1B +$19CA  0x0379DA   1,418  what a block lets out, the bubble extra, chain of bursting bubbles, brake of the sneakers, the player's colours
+  bank 1E +$1FB7  0x03DFC7      67  runs behind every frame and calls the other banks
+  bank 30 +$0000  0x060010 131,072  pictures of bubbles, arcs and extras, the rest of the new banks is empty
