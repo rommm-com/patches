@@ -2,6 +2,27 @@
 
 Our own changes to old games, as BPS patches. The NES patch also comes as IPS. A patch holds only what we changed. You need your own copy of the game.
 
+| Patch | Console | Version | Covers | Changes |
+|---|---|---|---|---|
+| [Bubbles, Rainbows and Sneakers](bubbles-rainbows-and-sneakers/README.md) | SNES | **1.0** | the whole game | [Changelog](bubbles-rainbows-and-sneakers/CHANGELOG.md) |
+| [World 1: Bubbles and Rainbows](#world-1-bubbles-and-rainbows) | SNES | **3.1** | World 1, the easier test version | [Changelog](world-1-bubbles-and-rainbows/CHANGELOG.md) |
+| [Bubbles and Rainbows](#nes-bubbles-and-rainbows) | NES | **1.0** | the whole game, test version | [Changelog](nes-bubbles-and-rainbows/CHANGELOG.md) |
+
+## Bubbles, Rainbows and Sneakers
+
+![Cover with bubbles, a rainbow and a colourful shoe](bubbles-rainbows-and-sneakers/cover.png)
+
+For the third game in the Super Mario All-Stars collection on the SNES, US version. All eight worlds. Version 1.0.
+
+150 blocks that held a leaf or a fire flower are now Lucky Blocks. Three pictures spin above the block, and you get the bubble, the rainbow or the sneakers. You get two throws in the air, then Mario has to land.
+
+| Your game | Patch | CRC32 of the ROM |
+|---|---|---|
+| Super Mario All-Stars (USA) | [Bubbles, Rainbows and Sneakers 1.0 - All-Stars (USA).bps](bubbles-rainbows-and-sneakers/Bubbles%2C%20Rainbows%20and%20Sneakers%201.0%20-%20All-Stars%20%28USA%29.bps) | `925637C7` |
+| Super Mario All-Stars + Super Mario World (USA) | [Bubbles, Rainbows and Sneakers 1.0 - All-Stars + World (USA).bps](bubbles-rainbows-and-sneakers/Bubbles%2C%20Rainbows%20and%20Sneakers%201.0%20-%20All-Stars%20%2B%20World%20%28USA%29.bps) | `F84305B1` |
+
+Controls, the list of blocks and what was tested are in [its own README](bubbles-rainbows-and-sneakers/README.md).
+
 ## World 1: Bubbles and Rainbows
 
 For the third game in the Super Mario All-Stars collection on the SNES, US version. Version 3.1.
@@ -24,7 +45,7 @@ Pick the file that fits your cartridge:
 
 ## NES: Bubbles and Rainbows
 
-For Super Mario Bros. 3 on the NES, US version, Rev 1. All eight worlds. Version 1, a test version.
+For Super Mario Bros. 3 on the NES, US version, Rev 1. All eight worlds. Version 1.0, a test version.
 
 Blocks that held a mushroom or a leaf give small Mario the bubble and big Mario the rainbow. **B** throws, **A** jumps off. A hit takes the skill first.
 
