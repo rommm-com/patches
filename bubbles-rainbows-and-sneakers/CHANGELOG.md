@@ -1,5 +1,12 @@
 # Changelog: Bubbles, Rainbows and Sneakers
 
+## 1.1 (2026-12-27)
+
+- **Rainbows and pits:** a rainbow that Mario throws breaks over a pit the same way as anywhere else. It no longer pours down.
+- The rainbow that runs away from the block still pours into the pit when it falls in.
+- **Pause:** after a pause, a rainbow is whole again and a popping bubble shows its drops. In 1.0 parts of them were missing until the next room.
+- Everything else is the same as in 1.0.
+
 ## 1.0 (2026-12-27)
 
 - **All eight worlds:** 150 blocks that held a leaf or a fire flower are now Lucky Blocks.

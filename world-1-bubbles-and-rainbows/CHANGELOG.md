@@ -1,6 +1,9 @@
 # Changelog: World 1, Bubbles and Rainbows
 
-The whole game is in [Bubbles, Rainbows and Sneakers](../bubbles-rainbows-and-sneakers/README.md).
+## 3.2 (2026-12-27)
+
+- **Fixed:** after a pause, a rainbow is whole again and a popping bubble shows its drops. In 3.1 parts of them were missing until the next room.
+- Everything else is the same as in 3.1.
 
 ## 3.1 (2026-12-26)
 
