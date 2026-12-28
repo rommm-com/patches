@@ -1,5 +1,12 @@
 # Changelog: Bubbles, Rainbows and Sneakers
 
+## 1.2 (2026-12-28)
+
+- **Bounce Boots:** a fourth extra from the Lucky Blocks. Yellow boots on springs for high and very long jumps. At full speed the springs become stilts, and Mario strides over small enemies.
+- **Four extras, three in each block:** which three depends on the block, and they never change. All four come up in every world.
+- The boots have sounds of their own for steps, landings and high jumps.
+- The 150 blocks are in the same places. Bubble, rainbow and sneakers work as in 1.1.
+
 ## 1.1 (2026-12-27)
 
 - **Rainbows and pits:** a rainbow that Mario throws breaks over a pit the same way as anywhere else. It no longer pours down.

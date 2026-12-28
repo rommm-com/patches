@@ -4,24 +4,24 @@ Our own changes to old games, as BPS patches. The NES patch also comes as IPS. A
 
 | Patch | Console | Version | Covers | Changes |
 |---|---|---|---|---|
-| [Bubbles, Rainbows and Sneakers](bubbles-rainbows-and-sneakers/README.md) | SNES | **1.1** | the whole game | [Changelog](bubbles-rainbows-and-sneakers/CHANGELOG.md) |
+| [Bubbles, Rainbows and Sneakers](bubbles-rainbows-and-sneakers/README.md) | SNES | **1.2** | the whole game | [Changelog](bubbles-rainbows-and-sneakers/CHANGELOG.md) |
 | [World 1: Bubbles and Rainbows](world-1-bubbles-and-rainbows/README.md) | SNES | **3.2** | World 1, the easier test version | [Changelog](world-1-bubbles-and-rainbows/CHANGELOG.md) |
 | [Bubbles, Rainbows and Sneakers](nes-bubbles-and-rainbows/README.md) | NES | **1.1** | the whole game | [Changelog](nes-bubbles-and-rainbows/CHANGELOG.md) |
 
 ## Bubbles, Rainbows and Sneakers
 
-![Cover with bubbles, a rainbow and a colourful shoe](bubbles-rainbows-and-sneakers/cover.png)
+![Cover with bubbles, a rainbow, a colourful shoe and a yellow boot on a spring](bubbles-rainbows-and-sneakers/cover.png)
 
-For the third game in the Super Mario All-Stars collection on the SNES, US version. All eight worlds. Version 1.1.
+For the third game in the Super Mario All-Stars collection on the SNES, US version. All eight worlds. Version 1.2.
 
-150 blocks that held a leaf or a fire flower are now Lucky Blocks. Three pictures spin above the block, and you get the bubble, the rainbow or the sneakers. You get two throws in the air, then Mario has to land.
+150 blocks that held a leaf or a fire flower are now Lucky Blocks. Three pictures spin above the block, and you get one of them: the bubble, the rainbow, the sneakers or the Bounce Boots. You get two throws in the air, then Mario has to land.
 
-**Version 1.1** repairs the pictures after a pause: in 1.0 a rainbow lost a piece until the next room. Rainbows that Mario throws now break over pits like everywhere else. If you have version 1.0, patch your original ROM again.
+**Version 1.2** brings the Bounce Boots, yellow boots on springs for high and very long jumps. At full speed the springs become stilts, and Mario strides over small enemies. If you have an older version, patch your original ROM again.
 
 | Your game | Patch | CRC32 of the ROM |
 |---|---|---|
-| Super Mario All-Stars (USA) | [Bubbles, Rainbows and Sneakers 1.1 - All-Stars (USA).bps](bubbles-rainbows-and-sneakers/Bubbles%2C%20Rainbows%20and%20Sneakers%201.1%20-%20All-Stars%20%28USA%29.bps) | `925637C7` |
-| Super Mario All-Stars + Super Mario World (USA) | [Bubbles, Rainbows and Sneakers 1.1 - All-Stars + World (USA).bps](bubbles-rainbows-and-sneakers/Bubbles%2C%20Rainbows%20and%20Sneakers%201.1%20-%20All-Stars%20%2B%20World%20%28USA%29.bps) | `F84305B1` |
+| Super Mario All-Stars (USA) | [Bubbles, Rainbows and Sneakers 1.2 - All-Stars (USA).bps](bubbles-rainbows-and-sneakers/Bubbles%2C%20Rainbows%20and%20Sneakers%201.2%20-%20All-Stars%20%28USA%29.bps) | `925637C7` |
+| Super Mario All-Stars + Super Mario World (USA) | [Bubbles, Rainbows and Sneakers 1.2 - All-Stars + World (USA).bps](bubbles-rainbows-and-sneakers/Bubbles%2C%20Rainbows%20and%20Sneakers%201.2%20-%20All-Stars%20%2B%20World%20%28USA%29.bps) | `F84305B1` |
 
 Controls, the list of blocks and what was tested are in [its own README](bubbles-rainbows-and-sneakers/README.md).
 

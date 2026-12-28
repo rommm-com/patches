@@ -1,0 +1,413 @@
+ASM notes: Bubbles, Rainbows and Sneakers 1.2 - All-Stars + World (USA)
+
+What this patch changes in the game, for people who read it or combine it with work of their own.
+The game is described, never quoted: addresses, sizes, purposes, and values only where they are new.
+
+Made for      Super Mario All-Stars + Super Mario World (USA), 2,621,440 bytes, CRC32 F84305B1
+Result        4,194,304 bytes, CRC32 4BF45F70
+Addresses     $bank:address in LoROM, then the offset in the file without the header of old copiers
+Written by    Rommm’s Game Editor
+In short      30 hijacks, 139 pointers, 5,369 bytes of the game changed, 87,811 bytes added, 21,677 of them taken from other places of the game
+Complete      every changed byte is part of a line below
+
+HIJACKS: code of the game that now leads into new code
+  $20:8ECE  0x100ECE       4  JSL $61:80B0  every picture while a door opens or closes
+  $20:8EDE  0x100EDE       4  JSL $61:8182  a door has closed, before the picture fades
+  $20:8F0A  0x100F0A       4  JSL $61:80B0  every frame of play, once the pictures of all objects are made
+  $20:9A37  0x101A37       6  JSL $61:8230  a room begins and names its song
+  $20:F69C  0x10769C       5  JSL $61:9524  the lower half of the player's picture goes to video memory
+  $20:F7E9  0x1077E9       6  JSL $61:9B92  behind a transfer that play asks for by itself, such as the letters of the pause
+  $22:E0A3  0x1160A3       4  JML $61:9275  the parts of the player's picture are known
+  $23:C08A  0x11C08A       4  JSL $61:8313  the player is drawn
+  $23:C49C  0x11C49C       6  JSL $61:827A  the player gets his colours
+  $23:CB07  0x11CB07       4  JSL $61:8D88  the player jumps: his speed
+  $23:CB59  0x11CB59       4  JSL $61:8D90  the player falls: how much faster in each frame
+  $23:D17E  0x11D17E       6  JSL $61:82EC  the camera asks whether it may leave the ground
+  $23:D648  0x11D648       6  JSL $60:A080  a block is hit: what it does
+  $23:DA2E  0x11DA2E       4  JSL $61:81D8  a slope under the player's feet
+  $27:9086  0x139086       5  JSL $60:A230  every frame, behind the last object
+  $27:9115  0x139115       4  JSL $61:843A  every object, before it acts
+  $27:A353  0x13A353       8  JSL $61:83EC  an object looks for the player: his upper edge
+  $27:A4E0  0x13A4E0       5  JSL $61:81EC  a hit that nothing protects the player from
+  $27:B2BB  0x13B2BB       4  JSL $61:81A1  the button that throws, ahead of the ball of fire
+  $28:89BC  0x1409BC       4  JSL $60:A150  a block lets its object out
+  $28:89F7  0x1409F7       5  JSL $60:A1A0  the object of a block gets its height
+  $28:912F  0x14112F       4  JSL $61:98FA  what comes out of a wood block
+  $28:940F  0x14140F      20  JSL $60:FB19  the room behind the scenery: addresses of its data
+  $29:9B3B  0x149B3B       5  JSL $60:A160  the enemy list is read on, sideways
+  $29:9E32  0x149E32       5  JSL $60:A180  the enemy list is read on, upwards
+  $29:C0F9  0x14C0F9       5  JSL $26:FB24  the airship is entered: bank of its enemy list
+  $29:E098  0x14E098       5  JSL $26:FB30  pipe into the bonus room of a world: bank of its enemy list
+  $29:E10A  0x14E10A       5  JSL $26:FB40  way back from the bonus room of a world: bank of the enemy list
+  $29:E1F9  0x14E1F9       5  JSL $26:FB4B  pipe into the goal area of a world: bank of its enemy list
+  $29:EB42  0x14EB42       4  JSL $60:A2B0  a room takes in its enemy list
+
+POINTERS: addresses that now name another place
+  $21:D7F5  0x10D7F5       3  -> $21:FEAF   enemies of the airship of world 1
+  $21:D7F8  0x10D7F8       3  -> $22:F589   enemies of the airship of world 2
+  $21:D7FB  0x10D7FB       3  -> $22:F851   enemies of the airship of world 3
+  $21:D7FE  0x10D7FE       3  -> $22:F8DC   enemies of the airship of world 4
+  $21:D801  0x10D801       3  -> $22:FC25   enemies of the airship of world 5
+  $21:D804  0x10D804       3  -> $23:FA75   enemies of the airship of world 6
+  $21:D807  0x10D807       3  -> $23:FD03   enemies of the airship of world 7
+  $21:D8F3  0x10D8F3       3  -> $21:FD72   enemies of 1-1
+  $21:D8F9  0x10D8F9       3  -> $21:FDAA   enemies of 1-2
+  $21:D8FC  0x10D8FC       3  -> $21:FDE2   enemies of 1-3
+  $21:D902  0x10D902       3  -> $21:FE17   enemies of world 1, start
+  $21:D90B  0x10D90B       3  -> $21:FE3D   enemies of 1-4
+  $21:D911  0x10D911       3  -> $21:FE78   enemies of world 1, stop at column 4, row 6; world 1, stop at column 8, row 8
+  $21:D914  0x10D914       3  -> $21:FE83   enemies of world 1, fortress
+  $21:D920  0x10D920       3  -> $21:FE78   enemies of world 1, stop at column 4, row 6; world 1, stop at column 8, row 8
+  $21:D929  0x10D929       3  -> $21:FEE1   enemies of 1-5
+  $21:D92F  0x10D92F       3  -> $22:F44B   enemies of 1-6
+  $21:D9D9  0x10D9D9       3  -> $22:F474   enemies of 2-2
+  $21:D9F1  0x10D9F1       3  -> $22:F4A0   enemies of 2-3
+  $21:D9F7  0x10D9F7       3  -> $22:F4D8   enemies of 2-1
+  $21:D9FA  0x10D9FA       3  -> $22:F519   enemies of world 2, fortress
+  $21:DA27  0x10DA27       3  -> $22:F54E   enemies of 2-4
+  $21:DA4B  0x10DA4B       3  -> $22:F5C4   enemies of 2-5
+  $21:DB5F  0x10DB5F       3  -> $22:F633   enemies of world 3, stop at column 6, row 2; world 3, stop at column 8, row 4
+  $21:DB62  0x10DB62       3  -> $22:F641   enemies of 3-3
+  $21:DB6E  0x10DB6E       3  -> $22:F670   enemies of 3-2
+  $21:DB71  0x10DB71       3  -> $22:F633   enemies of world 3, stop at column 6, row 2; world 3, stop at column 8, row 4
+  $21:DB74  0x10DB74       3  -> $22:F6AB   enemies of 3-4
+  $21:DB8C  0x10DB8C       3  -> $22:F6F7   enemies of 3-1
+  $21:DB8F  0x10DB8F       3  -> $22:F726   enemies of world 3, stop at column 8, row 8; world 3, stop at column 14, row 8
+  $21:DB95  0x10DB95       3  -> $22:F734   enemies of 3-5
+  $21:DB98  0x10DB98       3  -> $22:F726   enemies of world 3, stop at column 8, row 8; world 3, stop at column 14, row 8
+  $21:DBAA  0x10DBAA       3  -> $22:F766   enemies of 3-6
+  $21:DBB0  0x10DBB0       3  -> $22:F78F   enemies of 3-7
+  $21:DBB6  0x10DBB6       3  -> $22:F7D9   enemies of 3-8
+  $21:DBCB  0x10DBCB       3  -> $22:F807   enemies of 3-9
+  $21:DCE2  0x10DCE2       3  -> $22:F892   enemies of 4-6
+  $21:DCF4  0x10DCF4       3  -> $22:F92C   enemies of world 4, fortress 1
+  $21:DCFD  0x10DCFD       3  -> $22:F960   enemies of 4-5
+  $21:DD09  0x10DD09       3  -> $22:F99E   enemies of world 4, fortress 2
+  $21:DD30  0x10DD30       3  -> $22:FA10   enemies of 4-4
+  $21:DE0C  0x10DE0C       3  -> $22:FA8B   enemies of 5-1
+  $21:DE1B  0x10DE1B       3  -> $22:FAC3   enemies of world 5, tower
+  $21:DE21  0x10DE21       3  -> $22:FADA   enemies of world 5, fortress
+  $21:DE36  0x10DE36       3  -> $22:FB0C   enemies of world 5, stop at column 8, row 8
+  $21:DE3F  0x10DE3F       3  -> $22:FB1A   enemies of world 5, stop at column 28, row 4
+  $21:DE42  0x10DE42       3  -> $22:FB28   enemies of 5-5
+  $21:DE4B  0x10DE4B       3  -> $22:FB60   enemies of 5-4
+  $21:DE60  0x10DE60       3  -> $22:FBE5   enemies of 5-7
+  $21:DE6F  0x10DE6F       3  -> $22:FC69   enemies of 5-8
+  $21:DE78  0x10DE78       3  -> $22:FC80   enemies of 5-6
+  $21:DF72  0x10DF72       3  -> $22:FCBE   enemies of world 6, stop at column 8, row 4; world 6, stop at column 22, row 6; world 6, stop at column 18, row 10
+  $21:DF75  0x10DF75       3  -> $22:FCCC   enemies of 6-2
+  $21:DF84  0x10DF84       3  -> $22:FD0A   enemies of 6-1
+  $21:DF8A  0x10DF8A       3  -> $22:FD33   enemies of world 6, fortress 1
+  $21:DF9C  0x10DF9C       3  -> $22:FD70   enemies of 6-3
+  $21:DFBD  0x10DFBD       3  -> $22:FCBE   enemies of world 6, stop at column 8, row 4; world 6, stop at column 22, row 6; world 6, stop at column 18, row 10
+  $21:DFC0  0x10DFC0       3  -> $22:FDF5   enemies of world 6, fortress 2
+  $21:DFC6  0x10DFC6       3  -> $22:FE1E   enemies of 6-8
+  $21:DFCC  0x10DFCC       3  -> $22:FE62   enemies of 6-4
+  $21:DFDE  0x10DFDE       3  -> $22:FE9A   enemies of 6-7
+  $21:DFE1  0x10DFE1       3  -> $22:FCBE   enemies of world 6, stop at column 8, row 4; world 6, stop at column 22, row 6; world 6, stop at column 18, row 10
+  $21:DFE4  0x10DFE4       3  -> $22:FEAE   enemies of 6-5
+  $21:DFFF  0x10DFFF       3  -> $23:FA40   enemies of world 6, fortress 3
+  $21:E017  0x10E017       3  -> $23:FAA4   enemies of 6-10
+  $21:E134  0x10E134       3  -> $23:FAD9   enemies of world 7, fortress 1
+  $21:E15E  0x10E15E       3  -> $23:FB45   enemies of 7-2
+  $21:E167  0x10E167       3  -> $23:FB8C   enemies of 7-3
+  $21:E188  0x10E188       3  -> $23:FBE4   enemies of 7-8
+  $21:E197  0x10E197       3  -> $23:FC84   enemies of 7-9
+  $21:E19D  0x10E19D       3  -> $23:FCBF   enemies of world 7, fortress 2
+  $21:E29E  0x10E29E       3  -> $23:FD59   enemies of world 8, stop at column 4, row 7
+  $21:E2A4  0x10E2A4       3  -> $23:FDD3   enemies of world 8, stop at column 8, row 7
+  $21:E2B9  0x10E2B9       3  -> $23:FE26   enemies of world 8, hand trap 1
+  $21:E2BF  0x10E2BF       3  -> $23:FE37   enemies of world 8, hand trap 3
+  $21:E2DA  0x10E2DA       3  -> $23:FE4B   enemies of 8-1
+  $21:E2DD  0x10E2DD       3  -> $23:FE9B   enemies of world 8, fortress
+  $21:E307  0x10E307       3  -> $26:FAA9   enemies of world 8, Bowser's castle
+  $21:EF7A  0x10EF7A       3  -> $26:FB19   enemies of world 5, bonus room
+  $24:8A79  0x120A79       3  -> $22:FBE5   enemies of 5-7
+  $24:8DE7  0x120DE7       3  -> $22:F892   enemies of 4-6
+  $24:8F78  0x120F78       3  -> $23:FAE4   enemies of 7-1, side room 1
+  $24:90DC  0x1210DC       3  -> $22:FA35   enemies of 5-3, side room 1
+  $24:93B2  0x1213B2       3  -> $22:F960   enemies of 4-5
+  $24:9737  0x121737       3  -> $22:F807   enemies of 3-9
+  $24:9755  0x121755       3  -> $23:FBC7   enemies of 7-6, side room 1
+  $24:979A  0x12179A       3  -> $23:FB16   enemies of 7-4, side room 1
+  $24:99F5  0x1219F5       3  -> $22:FA8B   enemies of 5-1
+  $24:9DBD  0x121DBD       3  -> $21:FDAA   enemies of 1-2
+  $24:9E2E  0x121E2E       3  -> $22:FA10   enemies of 4-4
+  $24:A031  0x122031       3  -> $21:FD72   enemies of 1-1
+  $24:A0BD  0x1220BD       3  -> $23:FC49   enemies of 7-5, side room 1
+  $24:A32A  0x12232A       3  -> $22:F641   enemies of 3-3
+  $24:B269  0x123269       3  -> $22:FEAE   enemies of 6-5
+  $24:C574  0x124574       3  -> $22:FA27   enemies of 5-2, side room 1
+  $24:C7E0  0x1247E0       3  -> $26:FAA4   enemies of 8-2, side room 1
+  $24:D133  0x125133       3  -> $22:F99E   enemies of world 4, fortress 2
+  $24:EF4E  0x126F4E       3  -> $22:FEB6   enemies of 6-5, side room 1
+  $24:FA0C  0x127A0C       3  -> $22:FD90   enemies of 6-6, side room 1
+  $24:FD64  0x127D64       3  -> $22:FEDC   enemies of 6-9, side room 1
+  $24:FF15  0x127F15       3  -> $22:FD0A   enemies of 6-1
+  $25:96F7  0x1296F7       3  -> $22:F92C   enemies of world 4, fortress 1
+  $25:B7A0  0x12B7A0       3  -> $22:F78F   enemies of 3-7
+  $25:BA11  0x12BA11       3  -> $22:FC17   enemies of 5-7, side room 1
+  $25:BAEA  0x12BAEA       3  -> $22:F9DB   enemies of 4-3, side room 1
+  $25:BEDE  0x12BEDE       3  -> $21:FDE2   enemies of 1-3
+  $25:C1CE  0x12C1CE       3  -> $22:FE62   enemies of 6-4
+  $25:C1FB  0x12C1FB       3  -> $21:FEE1   enemies of 1-5
+  $25:C83D  0x12C83D       3  -> $23:FBE4   enemies of 7-8
+  $25:E05D  0x12E05D       3  -> $22:F601   enemies of world 2, pyramid, side room 1
+  $25:E6CD  0x12E6CD       3  -> $22:F4D8   enemies of 2-1
+  $25:E773  0x12E773       3  -> $22:F5FC   enemies of 2-5, side room 1
+  $25:E88D  0x12E88D       3  -> $22:F5C4   enemies of 2-5
+  $25:EBDF  0x12EBDF       3  -> $22:F519   enemies of world 2, fortress
+  $25:EE9F  0x12EE9F       3  -> $22:F54E   enemies of 2-4
+  $26:8CCE  0x130CCE       3  -> $22:FB92   enemies of world 5, fortress, side room 1
+  $26:8E9C  0x130E9C       3  -> $21:FE83   enemies of world 1, fortress
+  $26:8EEC  0x130EEC       3  -> $22:F7F0   enemies of world 3, fortress 2, side room 1
+  $26:8FF6  0x130FF6       3  -> $22:F6E6   enemies of world 3, fortress 1, side room 1
+  $26:931B  0x13131B       3  -> $22:FADA   enemies of world 5, fortress
+  $26:958B  0x13158B       3  -> $23:FA40   enemies of world 6, fortress 3
+  $26:95A9  0x1315A9       3  -> $22:FD59   enemies of world 6, fortress 1, side room 1
+  $26:9655  0x131655       3  -> $22:FD33   enemies of world 6, fortress 1
+  $26:9820  0x131820       3  -> $23:FAD9   enemies of world 7, fortress 1
+  $26:99FB  0x1319FB       3  -> $22:F94F   enemies of world 4, fortress 1, side room 1
+  $26:9AD5  0x131AD5       3  -> $22:F9CA   enemies of world 4, fortress 2, side room 1
+  $26:9CAB  0x131CAB       3  -> $23:FEDC   enemies of world 8, fortress, side room 1
+  $26:9ED6  0x131ED6       3  -> $23:FE9B   enemies of world 8, fortress
+  $26:A054  0x132054       3  -> $26:FAEA   enemies of world 8, Bowser's castle, side room 1
+  $26:A254  0x132254       3  -> $26:FAA9   enemies of world 8, Bowser's castle
+  $26:B89F  0x13389F       3  -> $22:F589   enemies of the airship of world 2
+  $26:B8BC  0x1338BC       3  -> $22:F851   enemies of the airship of world 3
+  $26:B8D9  0x1338D9       3  -> $21:FEAF   enemies of the airship of world 1
+  $26:C0D4  0x1340D4       3  -> $22:F8DC   enemies of the airship of world 4
+  $26:C0F1  0x1340F1       3  -> $22:FC25   enemies of the airship of world 5
+  $26:C10E  0x13410E       3  -> $23:FA75   enemies of the airship of world 6
+  $26:C12B  0x13412B       3  -> $23:FD03   enemies of the airship of world 7
+  $28:8024  0x140024       3  -> $61:8AA5   object $0C: routine that starts it
+  $28:8240  0x140240       3  -> $61:8B29   object $0C: routine of every frame
+
+VALUES: numbers of the game that are new
+  $00:8B75  0x000B75      15                sound: where the songs of the levels lie
+  $00:8BA4  0x000BA4      15                sound: where the songs of the levels lie, after a pause
+  $00:FFDC  0x007FDC       4                checksum and its complement, reckoned anew
+  $07:FFBA  0x03FFBA       1  $1B           sound program: first number that is no song
+
+TABLES AND CODE: rewritten where they lie
+  $00:8AF6  0x000AF6       1  the opening of the collection: its silent noise has another number
+  $29:E02E  0x14E02E      40  door or pipe: takes the addresses of the next room, each with its own bank
+                               25 bytes only moved within it
+  $3B:897E  0x1D897E      13  sound program (4 of them changed)
+                               9 bytes taken from $3B:8AE4
+  $3B:89E0  0x1D89E0       7  sound program (4 of them changed)
+  $3B:8AE2  0x1D8AE2      13  sound program (4 of them changed)
+                               9 bytes taken from $3B:8980
+  $3B:8B1C  0x1D8B1C      13  sound program (4 of them changed)
+                               9 bytes taken from $3B:8980
+  $3B:8D80  0x1D8D80      13  sound program (4 of them changed)
+                               9 bytes taken from $3B:8980
+  $3B:8EFC  0x1D8EFC   3,794  sound program (3,688 of them changed)
+                               2,844 bytes only moved within it
+  $3B:F1C9  0x1DF1C9   1,053  sound program (1,051 of them changed)
+                               839 bytes taken from the game, most of them from $3B:8E2D
+
+FREESPACE: new code and data where the game has nothing
+  $21:FD72  0x10FD72      56  enemies of 1-1
+                               46 bytes taken from $27:EAD7
+  $21:FDAA  0x10FDAA      56  enemies of 1-2
+                               49 bytes taken from $27:EC5A
+  $21:FDE2  0x10FDE2      53  enemies of 1-3
+                               46 bytes taken from $27:E89E
+  $21:FE17  0x10FE17      38  enemies of world 1, start
+                               34 bytes taken from $27:F195
+  $21:FE3D  0x10FE3D      59  enemies of 1-4
+                               55 bytes taken from $27:F1E3
+  $21:FE78  0x10FE78      11  enemies of world 1, stop at column 4, row 6; world 1, stop at column 8, row 8
+  $21:FE83  0x10FE83      44  enemies of world 1, fortress
+                               37 bytes taken from $27:F8DB
+  $21:FEAF  0x10FEAF      50  enemies of the airship of world 1
+                               46 bytes taken from $27:FC97
+  $21:FEE1  0x10FEE1      44  enemies of 1-5
+                               40 bytes taken from $27:EEDB
+  $22:F44B  0x11744B      41  enemies of 1-6
+                               37 bytes taken from $27:F1BD
+  $22:F474  0x117474      44  enemies of 2-2
+                               40 bytes taken from $27:EE45
+  $22:F4A0  0x1174A0      56  enemies of 2-3
+                               49 bytes taken from $27:F7A0
+  $22:F4D8  0x1174D8      65  enemies of 2-1
+                               55 bytes taken from $27:F739
+  $22:F519  0x117519      53  enemies of world 2, fortress
+                               49 bytes taken from $27:F7D2
+  $22:F54E  0x11754E      59  enemies of 2-4
+                               46 bytes taken from $27:F80F
+  $22:F589  0x117589      59  enemies of the airship of world 2
+                               55 bytes taken from $27:FCC6
+  $22:F5C4  0x1175C4      56  enemies of 2-5
+                               46 bytes taken from $27:F771
+  $22:F5FC  0x1175FC       5  enemies of 2-5, side room 1
+  $22:F601  0x117601      50  enemies of world 2, pyramid, side room 1
+                               46 bytes taken from $27:EB6C
+  $22:F633  0x117633      14  enemies of world 3, stop at column 6, row 2; world 3, stop at column 8, row 4
+                               10 bytes taken from $27:EBF0
+  $22:F641  0x117641      47  enemies of 3-3
+                               40 bytes taken from $27:EB3E
+  $22:F670  0x117670      59  enemies of 3-2
+                               52 bytes taken from $27:EFD3
+  $22:F6AB  0x1176AB      59  enemies of 3-4
+                               49 bytes taken from $27:EF63
+  $22:F6E6  0x1176E6      17  enemies of world 3, fortress 1, side room 1
+                               10 bytes taken from $27:F975
+  $22:F6F7  0x1176F7      47  enemies of 3-1
+                               37 bytes taken from $27:F3D5
+  $22:F726  0x117726      14  enemies of world 3, stop at column 8, row 8; world 3, stop at column 14, row 8
+                               10 bytes taken from $27:EBF0
+  $22:F734  0x117734      50  enemies of 3-5
+                               43 bytes taken from $27:F39B
+  $22:F766  0x117766      41  enemies of 3-6
+                               34 bytes taken from $27:F013
+  $22:F78F  0x11778F      74  enemies of 3-7
+                               64 bytes taken from $27:EA1E
+  $22:F7D9  0x1177D9      23  enemies of 3-8
+                               19 bytes taken from $27:EF04
+  $22:F7F0  0x1177F0      23  enemies of world 3, fortress 2, side room 1
+                               19 bytes taken from $27:F92F
+  $22:F807  0x117807      74  enemies of 3-9
+                               67 bytes taken from $27:E93F
+  $22:F851  0x117851      65  enemies of the airship of world 3
+                               61 bytes taken from $27:FCFE
+  $22:F892  0x117892      74  enemies of 4-6
+                               70 bytes taken from $27:E807
+  $22:F8DC  0x1178DC      80  enemies of the airship of world 4
+                               73 bytes taken from $27:FD3C
+  $22:F92C  0x11792C      35  enemies of world 4, fortress 1
+                               31 bytes taken from $27:FAB8
+  $22:F94F  0x11794F      17  enemies of world 4, fortress 1, side room 1
+                               13 bytes taken from $27:F3C7
+  $22:F960  0x117960      62  enemies of 4-5
+                               58 bytes taken from $27:F59C
+  $22:F99E  0x11799E      44  enemies of world 4, fortress 2
+                               40 bytes taken from $27:FAD8
+  $22:F9CA  0x1179CA      17  enemies of world 4, fortress 2, side room 1
+                               13 bytes taken from $27:EF18
+  $22:F9DB  0x1179DB      53  enemies of 4-3, side room 1
+                               49 bytes taken from $27:EE13
+  $22:FA10  0x117A10      23  enemies of 4-4
+                               19 bytes taken from $27:F569
+  $22:FA27  0x117A27      14  enemies of 5-2, side room 1
+                               10 bytes taken from $27:F3FB
+  $22:FA35  0x117A35      86  enemies of 5-3, side room 1
+                               79 bytes taken from $27:E84E
+  $22:FA8B  0x117A8B      56  enemies of 5-1
+                               49 bytes taken from $27:E992
+  $22:FAC3  0x117AC3      23  enemies of world 5, tower
+                               19 bytes taken from $27:FA9C
+  $22:FADA  0x117ADA      50  enemies of world 5, fortress
+                               43 bytes taken from $27:F980
+  $22:FB0C  0x117B0C      14  enemies of world 5, stop at column 8, row 8
+                               10 bytes taken from $27:EBF0
+  $22:FB1A  0x117B1A      14  enemies of world 5, stop at column 28, row 4
+                               10 bytes taken from $27:EBF0
+  $22:FB28  0x117B28      56  enemies of 5-5
+                               43 bytes taken from $27:F0BA
+  $22:FB60  0x117B60      50  enemies of 5-4
+                               46 bytes taken from $27:F5E9
+  $22:FB92  0x117B92      83  enemies of world 5, fortress, side room 1
+                               79 bytes taken from $27:F869
+  $22:FBE5  0x117BE5      50  enemies of 5-7
+                               46 bytes taken from $27:F48D
+  $22:FC17  0x117C17      14  enemies of 5-7, side room 1
+                               10 bytes taken from $27:E716
+  $22:FC25  0x117C25      68  enemies of the airship of world 5
+                               64 bytes taken from $27:FC56
+  $22:FC69  0x117C69      23  enemies of 5-8
+                               16 bytes taken from $27:F420
+  $22:FC80  0x117C80      62  enemies of 5-6
+                               58 bytes taken from $27:F4F0
+  $22:FCBE  0x117CBE      14  enemies of world 6, stop at column 8, row 4; world 6, stop at column 22, row 6; world 6, stop at column 18, row 10
+                               10 bytes taken from $27:EBF0
+  $22:FCCC  0x117CCC      62  enemies of 6-2
+                               58 bytes taken from $27:F102
+  $22:FD0A  0x117D0A      41  enemies of 6-1
+                               34 bytes taken from $27:F172
+  $22:FD33  0x117D33      38  enemies of world 6, fortress 1
+                               34 bytes taken from $27:FA60
+  $22:FD59  0x117D59      23  enemies of world 6, fortress 1, side room 1
+                               16 bytes taken from $27:FA83
+  $22:FD70  0x117D70      32  enemies of 6-3
+                               28 bytes taken from $27:F03E
+  $22:FD90  0x117D90     101  enemies of 6-6, side room 1
+                               94 bytes taken from $27:EBFB
+  $22:FDF5  0x117DF5      41  enemies of world 6, fortress 2
+                               34 bytes taken from $27:F05B
+  $22:FE1E  0x117E1E      68  enemies of 6-8
+                               61 bytes taken from $27:EF95
+  $22:FE62  0x117E62      56  enemies of 6-4
+                               52 bytes taken from $27:F21B
+  $22:FE9A  0x117E9A      20  enemies of 6-7
+                               13 bytes taken from $27:F2C7
+  $22:FEAE  0x117EAE       8  enemies of 6-5
+  $22:FEB6  0x117EB6      38  enemies of 6-5, side room 1
+                               34 bytes taken from $27:EB9B
+  $22:FEDC  0x117EDC      56  enemies of 6-9, side room 1
+                               49 bytes taken from $27:EBBE
+  $23:FA40  0x11FA40      53  enemies of world 6, fortress 3
+                               49 bytes taken from $27:FA20
+  $23:FA75  0x11FA75      47  enemies of the airship of world 6
+                               43 bytes taken from $27:FD86
+  $23:FAA4  0x11FAA4      53  enemies of 6-10
+                               46 bytes taken from $27:F298
+  $23:FAD9  0x11FAD9      11  enemies of world 7, fortress 1
+  $23:FAE4  0x11FAE4      50  enemies of 7-1, side room 1
+                               46 bytes taken from $27:F343
+  $23:FB16  0x11FB16      47  enemies of 7-4, side room 1
+                               40 bytes taken from $27:F372
+  $23:FB45  0x11FB45      71  enemies of 7-2
+                               61 bytes taken from $27:F6B4
+  $23:FB8C  0x11FB8C      59  enemies of 7-3
+                               55 bytes taken from $27:ECA3
+  $23:FBC7  0x11FBC7      29  enemies of 7-6, side room 1
+                               25 bytes taken from $27:F406
+  $23:FBE4  0x11FBE4     101  enemies of 7-8
+                               97 bytes taken from $27:E8DD
+  $23:FC49  0x11FC49      59  enemies of 7-5, side room 1
+                               52 bytes taken from $27:E721
+  $23:FC84  0x11FC84      59  enemies of 7-9
+                               46 bytes taken from $27:F70A
+  $23:FCBF  0x11FCBF      68  enemies of world 7, fortress 2
+                               64 bytes taken from $27:F9CB
+  $23:FD03  0x11FD03      86  enemies of the airship of world 7
+                               79 bytes taken from $27:FDB2
+  $23:FD59  0x11FD59     122  enemies of world 8, stop at column 4, row 7
+                               118 bytes taken from $27:FF07
+  $23:FDD3  0x11FDD3      83  enemies of world 8, stop at column 8, row 7
+                               79 bytes taken from $27:FE64
+  $23:FE26  0x11FE26      17  enemies of world 8, hand trap 1
+                               13 bytes taken from $27:F671
+  $23:FE37  0x11FE37      20  enemies of world 8, hand trap 3
+                               16 bytes taken from $27:F660
+  $23:FE4B  0x11FE4B      80  enemies of 8-1
+                               73 bytes taken from $27:E9D4
+  $23:FE9B  0x11FE9B      65  enemies of world 8, fortress
+                               55 bytes taken from $27:FB01
+  $23:FEDC  0x11FEDC      77  enemies of world 8, fortress, side room 1
+                               67 bytes taken from $27:FB39
+  $26:FAA4  0x137AA4       5  enemies of 8-2, side room 1
+  $26:FAA9  0x137AA9      65  enemies of world 8, Bowser's castle
+                               61 bytes taken from $27:FB7D
+  $26:FAEA  0x137AEA      47  enemies of world 8, Bowser's castle, side room 1
+                               43 bytes taken from $27:FBBB
+  $26:FB19  0x137B19      11  enemies of world 5, bonus room
+  $26:FB24  0x137B24      12  code for the hijack at $29:C0F9
+  $26:FB30  0x137B30      16  code for the hijack at $29:E098
+  $26:FB40  0x137B40      11  code for the hijack at $29:E10A
+  $26:FB4B  0x137B4B      11  code for the hijack at $29:E1F9
+  $3B:FFF5  0x1DFFF5      11  mark: where the copy of the game's own noises lies
+  $50:8000  0x280000  15,041  songs of the levels
+                               13,358 bytes taken from $0C:8002
+  $60:8000  0x300000      64  SMASSPC1, list of what is taken in banks $60-$7D: owner, file offset, size
+  $60:A000  0x302000     720  SMASBLK2, contents of blocks: what each marked block lets out, and the code for it
+                               work RAM $7F:FEE2-FEE5, $7F:FF10-FF39
+  $60:A2D0  0x3022D0   4,343  SMASNOI1, copy of the game's own noises, made while patching, so that the editor can bring them back
+                               4,335 bytes taken from $3B:8CE0
+  $60:B3C7  0x3033C7  18,244  SMASBOOT, pictures of Mario with the Bounce Boots
+  $60:FB0B  0x307B0B      51  SMASSCN1, room behind the scenery: addresses and code
+  $61:8000  0x308000  30,184  SMASSKL2, bubbles, rainbows and sneakers: code, pictures, settings
+                               work RAM $7E:E000-E41F
+  $62:8000  0x310000  17,724  SMASBOOT, pictures of Luigi with the Bounce Boots
